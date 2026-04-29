@@ -1,0 +1,252 @@
+% ============================================================
+%  Geometry Problem Auto-Solver with TikZ Graphics
+%  示例：等腰三角形折叠问题 - 多情况自动解答与配图
+%  编译引擎：XeLaTeX
+% ============================================================
+% !TEX program = xelatex
+\documentclass[12pt, UTF8]{ctexart}
+\usepackage{amsmath}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\begin{document}
+
+\title{\textbf{几何题多情况自动解答与 TikZ 配图} \\ {\large 等腰三角形折叠问题完整解析}}
+\author{Geometry Problem Auto-Solver Agent}
+\date{\today}
+\maketitle
+
+% ------------------------------------------------------------
+\section*{题目重述}
+在等腰 $\triangle ABC$ 中，$AB=AC=5$，$BC=8$。过 $A$ 作 $AH \perp BC$ 于 $H$，
+则 $BH=CH=4$，$AH=3$。
+\[
+\cos B = \cos C = 0.8,\qquad \sin B = \sin C = 0.6.
+\]
+点 $D$ 在 $BC$ 上，$BD=6$，$CD=2$。将 $\triangle BPD$ 沿 $PD$ 折叠得到 $\triangle B'PD$，
+点 $P$ 从 $A$ 出发沿 $A\to B\to C$ 运动，速度为每秒 $5$ 单位长度。
+
+% ------------------------------------------------------------
+\section*{第(3)问：$B'D$ 与等腰 $\triangle ABC$ 的腰垂直时}
+
+% ----- 情况1 -----
+\subsection*{情况1：$B'D \perp AB$（$t=0.6$）}
+此时 $P$ 在 $AB$ 上，$BP=5t=3$。设 $B'D$ 与 $AB$ 交于 $F$。
+在 $\mathrm{Rt}\triangle BDF$ 中，
+\[
+BF = BD\cos B = 6\times0.8 = 4.8,\quad
+DF = BD\sin B = 6\times0.6 = 3.6.
+\]
+则 $B'F = B'D-DF = 6-3.6 = 2.4$。由勾股定理可解得 $t=0.6$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+    \coordinate (B) at (-4,0);
+    \coordinate (C) at (4,0);
+    \coordinate (A) at (0,3);
+    \coordinate (H) at (0,0);
+    \coordinate (D) at (2,0);
+    
+    \draw[thick] (B) -- (C) -- (A) -- cycle;
+    \draw[dashed] (A) -- (H);
+    
+    % P点：BP=3，沿BA方向
+    \coordinate (P) at ($(B) + 3*(4/5,3/5)$);  % (-1.6, 1.8)
+    
+    % 垂足 F：D到AB的垂足
+    \coordinate (F) at ($(A)!(D)!(B)$);
+    
+    % B'点：在直线DF上，B'D=6，F在D、B'之间，DF=3.6，比例5/3
+    \coordinate (B') at ($(D)!{5/3}!(F)$);
+    
+    \foreach \p/\pos in {B/left, C/right, A/above, D/below, H/below, P/left, F/above right, B'/above}
+        \fill (\p) circle (1.2pt) node[\pos] {$\p$};
+    
+    \draw[thick] (D) -- (B');
+    \draw[thick] (B') -- (P);
+    \draw[thick] (P) -- (D);
+    \draw[thick,densely dotted] (B) -- (P) (B) -- (D);
+    
+    % 直角标记
+    \draw[gray] ($(F)+(0.15,0)$) -- ($(F)+(0.15,0.15)$) -- ($(F)+(0,0.15)$);
+    
+    \draw[|<->|, blue] ($(B)+(0,-0.6)$) -- ($(D)+(0,-0.6)$) node[midway,fill=white] {$6$};
+\end{tikzpicture}
+\end{center}
+
+% ----- 情况2 -----
+\subsection*{情况2：$B'D \perp AC$（$t=1.2$）}
+此时 $P$ 在 $AC$ 上，$CP=10-5t=4$。设 $B'D$ 与 $AC$ 交于 $G$。
+在 $\mathrm{Rt}\triangle CDG$ 中，
+\[
+CG = CD\cos C = 2\times0.8 = 1.6,\quad
+DG = CD\sin C = 2\times0.6 = 1.2.
+\]
+则 $B'G = B'D-DG = 6-1.2 = 4.8$。由勾股定理可解得 $t=1.2$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+    \coordinate (B) at (-4,0);
+    \coordinate (C) at (4,0);
+    \coordinate (A) at (0,3);
+    \coordinate (H) at (0,0);
+    \coordinate (D) at (2,0);
+    
+    \draw[thick] (B) -- (C) -- (A) -- cycle;
+    \draw[dashed] (A) -- (H);
+    
+    % P点：CP=4，沿CA方向
+    \coordinate (P) at ($(C) + 0.8*(-4,3)$);  % (0.8, 2.4)
+    
+    % 垂足 G：D到AC的垂足
+    \coordinate (G) at ($(A)!(D)!(C)$);
+    
+    % B'点：DG=1.2，5倍达6
+    \coordinate (B') at ($(D)!5!(G)$);
+    
+    \foreach \p/\pos in {B/left, C/right, A/above, D/below, H/below, P/right, G/above left, B'/right}
+        \fill (\p) circle (1.2pt) node[\pos] {$\p$};
+    
+    \draw[thick] (D) -- (B');
+    \draw[thick] (B') -- (P);
+    \draw[thick] (P) -- (D);
+    \draw[thick,densely dotted] (B) -- (P) (B) -- (D);
+    
+    \draw[gray] ($(G)+(0.15,0)$) -- ($(G)+(0.15,0.15)$) -- ($(G)+(0,0.15)$);
+    
+    \draw[|<->|, blue] ($(C)+(0,-0.6)$) -- ($(D)+(0,-0.6)$) node[midway,fill=white] {$2$};
+\end{tikzpicture}
+\end{center}
+
+% ------------------------------------------------------------
+\section*{第(4)问：图形拼成三角形时（即 $B, P, B'$ 三点共线）}
+
+% ----- 情况1 -----
+\subsection*{情况1：折痕 $PD \perp BC$（$t=1.5$）}
+此时 $P$ 在 $AC$ 上，折叠后 $B,D,B'$ 三点共线，$\triangle B'PD$ 与 $\triangle BPD$ 拼成 $\triangle PB'B$。
+由 $PD \parallel AH$ 得
+\[
+\frac{CP}{CA}=\frac{CD}{CH}\quad\Rightarrow\quad \frac{CP}{5}=\frac{2}{4}\quad\Rightarrow\quad CP=2.5,
+\]
+总路程 $5+2.5=7.5$，故 $5t=7.5$，$t=1.5$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+    \coordinate (B) at (-4,0);
+    \coordinate (C) at (4,0);
+    \coordinate (A) at (0,3);
+    \coordinate (H) at (0,0);
+    \coordinate (D) at (2,0);
+    
+    \draw[thick] (B) -- (C) -- (A) -- cycle;
+    \draw[dashed] (A) -- (H);
+    
+    \coordinate (P) at ($(C) + 0.5*(-4,3)$);  % (2, 1.5)
+    
+    % D为BB'中点
+    \coordinate (B') at ($(B)!2!(D)$);  % (8,0)
+    
+    \foreach \p/\pos in {B/left, C/right, A/above, D/below, H/below, P/right, B'/right}
+        \fill (\p) circle (1.2pt) node[\pos] {$\p$};
+    
+    \draw[thick] (P) -- (D);
+    \draw[thick] (B') -- (P);
+    \draw[thick] (B') -- (D);
+    \draw[thick,densely dotted] (B) -- (P) (B) -- (D);
+    \draw[thick,densely dashed] (B) -- (B');
+    
+    \draw[gray] ($(D)+(0,0.15)$) -- ($(D)+(0.15,0.15)$) -- ($(D)+(0.15,0)$);
+    \node at ($(D)+(0.5,0.4)$) {\small $PD\perp BC$};
+\end{tikzpicture}
+\end{center}
+
+% ----- 情况2 -----
+\subsection*{情况2：点 $P$ 在 $AB$ 上且 $B,P,B'$ 共线（$t=0.96$）}
+此时折痕 $PD \perp AB$，在 $\mathrm{Rt}\triangle BPD$ 中，
+\[
+BP = BD\cos B = 6\times0.8 = 4.8,
+\]
+故 $5t=4.8$，$t=0.96$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+    \coordinate (B) at (-4,0);
+    \coordinate (C) at (4,0);
+    \coordinate (A) at (0,3);
+    \coordinate (H) at (0,0);
+    \coordinate (D) at (2,0);
+    
+    \draw[thick] (B) -- (C) -- (A) -- cycle;
+    \draw[dashed] (A) -- (H);
+    
+    \coordinate (P) at ($(B) + 4.8*(4/5,3/5)$);  % (-0.16, 2.88)
+    
+    % B'在BP延长线上，PB'=PB
+    \coordinate (B') at ($(P)!-1!(B)$);
+    
+    \foreach \p/\pos in {B/left, C/right, A/above, D/below, H/below, P/left, B'/right}
+        \fill (\p) circle (1.2pt) node[\pos] {$\p$};
+    
+    \draw[thick] (P) -- (D);
+    \draw[thick] (B') -- (D);
+    \draw[thick] (B) -- (B');
+    \draw[thick,densely dotted] (B) -- (D);
+    
+    % 直角符号 PD⊥AB
+    \coordinate (tmp) at ($(P)!0.15!90:(B)$);
+    \draw[gray] (tmp) -- ($(tmp) + (D)-(P)$) -- ($(P)!0.15!(D)$);
+    \node at ($(P)+(0.3,-0.3)$) {\tiny $90^\circ$};
+    
+    \draw[|<->|, blue] ($(B)+(0,-0.6)$) -- ($(D)+(0,-0.6)$) node[midway,fill=white] {$6$};
+\end{tikzpicture}
+\end{center}
+
+% ----- 情况3 -----
+\subsection*{情况3：点 $P$ 在 $AC$ 上且 $B,P,B'$ 共线（$t=1.2$）}
+此时折痕 $PD \perp BP$，通过射影定理可解得 $CP=4$，总路程 $5+(5-4)=6$，故 $5t=6$，$t=1.2$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+    \coordinate (B) at (-4,0);
+    \coordinate (C) at (4,0);
+    \coordinate (A) at (0,3);
+    \coordinate (H) at (0,0);
+    \coordinate (D) at (2,0);
+    
+    \draw[thick] (B) -- (C) -- (A) -- cycle;
+    \draw[dashed] (A) -- (H);
+    
+    \coordinate (P) at ($(C) + 0.8*(-4,3)$);  % (0.8, 2.4)
+    
+    \coordinate (B') at ($(P)!-1!(B)$);
+    
+    \foreach \p/\pos in {B/left, C/right, A/above, D/below, H/below, P/right, B'/below right}
+        \fill (\p) circle (1.2pt) node[\pos] {$\p$};
+    
+    \draw[thick] (P) -- (D);
+    \draw[thick] (B') -- (D);
+    \draw[thick] (B) -- (B');
+    \draw[thick,densely dotted] (B) -- (D);
+    
+    \coordinate (tmp) at ($(P)!0.15!90:(B)$);
+    \draw[gray] (tmp) -- ($(tmp) + (D)-(P)$) -- ($(P)!0.15!(D)$);
+    \node at ($(P)+(0.3,-0.3)$) {\tiny $90^\circ$};
+\end{tikzpicture}
+\end{center}
+
+% ------------------------------------------------------------
+\section*{结论}
+\begin{itemize}
+    \item 第(3)问当 $B'D$ 与腰垂直时，$t = 0.6$ 或 $1.2$。
+    \item 第(4)问当图形拼成三角形时，$t = 1.5,\ 0.96,\ 1.2$。
+\end{itemize}
+
+\bigskip
+\begin{center}
+\rule{0.8\textwidth}{0.5pt} \\[4pt]
+{\small 本文档由 Geometry Problem Auto-Solver Agent 自动生成，包含全部 5 种图形分支。}
+\end{center}
+
+\end{document}
